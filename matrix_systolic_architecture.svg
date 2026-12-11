@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title description">
+  <title id="title">3x3 systolic matrix multiplier block architecture</title>
+  <desc id="description">A and B input memories feed a skewed operand feeder and 3x3 systolic processing array. Results are stored in C memory and read through an asynchronous port. A controller schedules tile execution.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <marker id="control-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#c2413b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 28px; font-weight: 700; }
+      .heading { font-size: 18px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; }
+      .box { stroke: #334155; stroke-width: 2; rx: 12; }
+      .data { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .bus { fill: none; stroke: #334155; stroke-width: 2.5; }
+      .control { fill: none; stroke: #c2413b; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#control-arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="820" fill="#ffffff"/>
+  <text class="title" x="48" y="52">3x3 Systolic Matrix Multiplier - Block Architecture</text>
+
+  <!-- Host interface -->
+  <rect class="box" x="45" y="150" width="230" height="285" fill="#eee7ff"/>
+  <text class="heading" x="160" y="182" text-anchor="middle">HOST INTERFACE</text>
+  <text class="body" x="68" y="218">
+    <tspan x="68" dy="0">Clock / reset: clk, rst_n</tspan>
+    <tspan x="68" dy="27">Job: start, matrix_size</tspan>
+    <tspan x="68" dy="27">Write: a_we, b_we</tspan>
+    <tspan x="68" dy="23">wr_row, wr_col</tspan>
+    <tspan x="68" dy="23">a_data, b_data</tspan>
+    <tspan x="68" dy="30">Read: rd_row, rd_col</tspan>
+    <tspan x="68" dy="27">Status: busy, done</tspan>
+    <tspan x="68" dy="23">Result: c_data</tspan>
+  </text>
+
+  <!-- Input memories -->
+  <rect class="box" x="350" y="125" width="230" height="115" fill="#d9ccff"/>
+  <text class="heading" x="465" y="160" text-anchor="middle">A MATRIX MEMORY</text>
+  <text class="body" x="465" y="191" text-anchor="middle">7 x 7 signed elements</text>
+  <text class="small" x="465" y="215" text-anchor="middle">DATA_WIDTH per element</text>
+  <rect class="box" x="350" y="315" width="230" height="115" fill="#d9ccff"/>
+  <text class="heading" x="465" y="350" text-anchor="middle">B MATRIX MEMORY</text>
+  <text class="body" x="465" y="381" text-anchor="middle">7 x 7 signed elements</text>
+  <text class="small" x="465" y="405" text-anchor="middle">DATA_WIDTH per element</text>
+
+  <!-- Operand feeder -->
+  <rect class="box" x="650" y="190" width="235" height="190" fill="#dff7e5"/>
+  <text class="heading" x="767" y="224" text-anchor="middle">TILE ADDRESS +</text>
+  <text class="heading" x="767" y="248" text-anchor="middle">SKEWED OPERAND FEEDER</text>
+  <text class="body" x="672" y="285">
+    <tspan x="672" dy="0">Selects A/B operands using</tspan>
+    <tspan x="672" dy="23">n, row_base, col_base, tick</tspan>
+    <tspan x="672" dy="30">Outputs a_feed[0:2]</tspan>
+    <tspan x="672" dy="23">and b_feed[0:2]</tspan>
+  </text>
+
+  <!-- Systolic array boundary -->
+  <rect class="box" x="965" y="105" width="345" height="410" fill="#e1f1ff"/>
+  <text class="heading" x="1137" y="137" text-anchor="middle">3x3 SYSTOLIC PE ARRAY</text>
+  <text class="small" x="1137" y="162" text-anchor="middle">A moves right; B moves down</text>
+
+  <!-- Processing elements -->
+  <g fill="#ffffff" stroke="#59728b" stroke-width="1.5">
+    <rect x="1015" y="205" width="78" height="62" rx="8"/>
+    <rect x="1120" y="205" width="78" height="62" rx="8"/>
+    <rect x="1225" y="205" width="62" height="62" rx="8"/>
+    <rect x="1015" y="310" width="78" height="62" rx="8"/>
+    <rect x="1120" y="310" width="78" height="62" rx="8"/>
+    <rect x="1225" y="310" width="62" height="62" rx="8"/>
+    <rect x="1015" y="415" width="78" height="62" rx="8"/>
+    <rect x="1120" y="415" width="78" height="62" rx="8"/>
+    <rect x="1225" y="415" width="62" height="62" rx="8"/>
+  </g>
+  <g class="body" text-anchor="middle">
+    <text x="1054" y="232"><tspan x="1054">PE(0,0)</tspan><tspan x="1054" dy="20">x*y + acc</tspan></text>
+    <text x="1159" y="232"><tspan x="1159">PE(0,1)</tspan><tspan x="1159" dy="20">x*y + acc</tspan></text>
+    <text x="1256" y="232"><tspan x="1256">PE(0,2)</tspan><tspan x="1256" dy="20">x*y + acc</tspan></text>
+    <text x="1054" y="337"><tspan x="1054">PE(1,0)</tspan><tspan x="1054" dy="20">x*y + acc</tspan></text>
+    <text x="1159" y="337"><tspan x="1159">PE(1,1)</tspan><tspan x="1159" dy="20">x*y + acc</tspan></text>
+    <text x="1256" y="337"><tspan x="1256">PE(1,2)</tspan><tspan x="1256" dy="20">x*y + acc</tspan></text>
+    <text x="1054" y="442"><tspan x="1054">PE(2,0)</tspan><tspan x="1054" dy="20">x*y + acc</tspan></text>
+    <text x="1159" y="442"><tspan x="1159">PE(2,1)</tspan><tspan x="1159" dy="20">x*y + acc</tspan></text>
+    <text x="1256" y="442"><tspan x="1256">PE(2,2)</tspan><tspan x="1256" dy="20">x*y + acc</tspan></text>
+  </g>
+  <g class="data">
+    <path d="M1095 236 H1112"/>
+    <path d="M1200 236 H1217"/>
+    <path d="M1095 341 H1112"/>
+    <path d="M1200 341 H1217"/>
+    <path d="M1095 446 H1112"/>
+    <path d="M1200 446 H1217"/>
+    <path d="M1054 275 V302"/>
+    <path d="M1159 275 V302"/>
+    <path d="M1256 275 V302"/>
+    <path d="M1054 380 V407"/>
+    <path d="M1159 380 V407"/>
+    <path d="M1256 380 V407"/>
+  </g>
+  <text class="small" x="900" y="225">a_feed[0:2]</text>
+  <text class="small" x="1115" y="187" text-anchor="middle">b_feed[0:2]</text>
+  <text class="small" x="1137" y="497" text-anchor="middle">Each PE: signed multiply + ACC_WIDTH accumulator</text>
+
+  <!-- Result memory and read port -->
+  <rect class="box" x="1370" y="155" width="195" height="130" fill="#fff3c4"/>
+  <text class="heading" x="1467" y="190" text-anchor="middle">C RESULT MEMORY</text>
+  <text class="body" x="1467" y="222" text-anchor="middle">7 x 7 elements</text>
+  <text class="small" x="1467" y="250" text-anchor="middle">ACC_WIDTH bits</text>
+  <rect class="box" x="1370" y="350" width="195" height="110" fill="#fff3c4"/>
+  <text class="heading" x="1467" y="383" text-anchor="middle">ASYNC READ PORT</text>
+  <text class="body" x="1467" y="413" text-anchor="middle">rd_row, rd_col</text>
+  <text class="body" x="1467" y="438" text-anchor="middle">c_data</text>
+
+  <!-- Tile control -->
+  <rect class="box" x="465" y="605" width="735" height="155" fill="#ffe1df"/>
+  <text class="heading" x="832" y="640" text-anchor="middle">CONTROL FSM + TILE SCHEDULER</text>
+  <text class="body" x="495" y="676">
+    <tspan x="495" dy="0">States: IDLE / RUN / STORE</tspan>
+    <tspan x="495" dy="25">Registers: n, row_base, col_base, tick; derived valid extents: rows, cols</tspan>
+    <tspan x="495" dy="25">Schedules tile traversal, PE accumulation enables, and C-memory writes</tspan>
+    <tspan x="495" dy="25">Asserts busy during RUN/STORE; pulses done after the final tile</tspan>
+  </text>
+
+  <!-- Data paths -->
+  <path class="data" d="M275 225 H315 V182 H342"/>
+  <path class="data" d="M315 365 H342"/>
+  <path class="data" d="M580 182 H615 V245 H642"/>
+  <path class="data" d="M580 372 H615 V325 H642"/>
+  <path class="bus" d="M885 258 H935 V236"/>
+  <path class="data" d="M935 236 H1007"/>
+  <path class="data" d="M935 341 H1007"/>
+  <path class="data" d="M935 446 H1007"/>
+  <path class="bus" d="M885 310 H925 V180 H1256"/>
+  <path class="data" d="M1054 180 V197"/>
+  <path class="data" d="M1159 180 V197"/>
+  <path class="data" d="M1256 180 V197"/>
+  <path class="data" d="M1310 285 H1362"/>
+  <path class="data" d="M1467 285 V342"/>
+  <text class="small" x="605" y="168">A operands</text>
+  <text class="small" x="604" y="393">B operands</text>
+  <text class="small" x="1314" y="270">accumulators</text>
+
+  <!-- Control paths -->
+  <path class="control" d="M275 395 H310 V685 H457"/>
+  <path class="control" d="M457 720 H320 V425 H275"/>
+  <path class="control" d="M580 605 V465 H760 V388"/>
+  <path class="control" d="M850 605 V535 H1137 V523"/>
+  <path class="control" d="M1160 605 H1335 V270 H1362"/>
+  <text x="304" y="602" class="small" fill="#c2413b">start, size, clock, reset</text>
+  <text x="310" y="742" class="small" fill="#c2413b">busy, done</text>
+  <text x="775" y="525" class="small" fill="#c2413b">tile indices, tick, enables</text>
+  <text x="1180" y="555" class="small" fill="#c2413b">STORE control</text>
+
+  <line x1="52" y1="790" x2="95" y2="790" class="data"/>
+  <text class="small" x="105" y="795">operand / result data</text>
+  <line x1="300" y1="790" x2="343" y2="790" class="control"/>
+  <text class="small" x="353" y="795">control / schedule</text>
+</svg>

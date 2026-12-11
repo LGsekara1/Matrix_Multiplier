@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title description">
+  <title id="title">3x3 distributed MAC matrix multiplier block architecture</title>
+  <desc id="description">A and B memories feed row and column broadcast networks connected to nine parallel MAC units. Each MAC has its own accumulator. Results are stored in C memory and read through an asynchronous port. A controller schedules tile execution.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <marker id="control-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#c2413b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 28px; font-weight: 700; }
+      .heading { font-size: 18px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; }
+      .box { stroke: #334155; stroke-width: 2; rx: 12; }
+      .data { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .bus { fill: none; stroke: #334155; stroke-width: 2.5; }
+      .control { fill: none; stroke: #c2413b; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#control-arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="820" fill="#ffffff"/>
+  <text class="title" x="48" y="52">3x3 Distributed MAC Matrix Multiplier - Block Architecture</text>
+
+  <!-- Host interface -->
+  <rect class="box" x="45" y="150" width="230" height="285" fill="#eee7ff"/>
+  <text class="heading" x="160" y="182" text-anchor="middle">HOST INTERFACE</text>
+  <text class="body" x="68" y="218">
+    <tspan x="68" dy="0">Clock / reset: clk, rst_n</tspan>
+    <tspan x="68" dy="27">Job: start, matrix_size</tspan>
+    <tspan x="68" dy="27">Write: a_we, b_we</tspan>
+    <tspan x="68" dy="23">wr_row, wr_col</tspan>
+    <tspan x="68" dy="23">a_data, b_data</tspan>
+    <tspan x="68" dy="30">Read: rd_row, rd_col</tspan>
+    <tspan x="68" dy="27">Status: busy, done</tspan>
+    <tspan x="68" dy="23">Result: c_data</tspan>
+  </text>
+
+  <!-- Input memories -->
+  <rect class="box" x="350" y="125" width="230" height="115" fill="#d9ccff"/>
+  <text class="heading" x="465" y="160" text-anchor="middle">A MATRIX MEMORY</text>
+  <text class="body" x="465" y="191" text-anchor="middle">7 x 7 signed elements</text>
+  <text class="small" x="465" y="215" text-anchor="middle">DATA_WIDTH per element</text>
+  <rect class="box" x="350" y="315" width="230" height="115" fill="#d9ccff"/>
+  <text class="heading" x="465" y="350" text-anchor="middle">B MATRIX MEMORY</text>
+  <text class="body" x="465" y="381" text-anchor="middle">7 x 7 signed elements</text>
+  <text class="small" x="465" y="405" text-anchor="middle">DATA_WIDTH per element</text>
+
+  <!-- Feed and broadcast -->
+  <rect class="box" x="650" y="190" width="235" height="190" fill="#dff7e5"/>
+  <text class="heading" x="767" y="224" text-anchor="middle">OPERAND READ +</text>
+  <text class="heading" x="767" y="248" text-anchor="middle">BROADCAST NETWORK</text>
+  <text class="body" x="672" y="285">
+    <tspan x="672" dy="0">Selects one A value per row</tspan>
+    <tspan x="672" dy="23">and one B value per column</tspan>
+    <tspan x="672" dy="30">a_feed[r] fans out across</tspan>
+    <tspan x="672" dy="23">MAC row r</tspan>
+    <tspan x="672" dy="25">b_feed[c] fans out down</tspan>
+    <tspan x="672" dy="23">MAC column c</tspan>
+  </text>
+
+  <!-- Parallel MAC array -->
+  <rect class="box" x="965" y="105" width="345" height="410" fill="#e1f1ff"/>
+  <text class="heading" x="1137" y="137" text-anchor="middle">3x3 DISTRIBUTED MAC ARRAY</text>
+  <text class="small" x="1137" y="162" text-anchor="middle">Each cell computes independently in parallel</text>
+  <g fill="#ffffff" stroke="#59728b" stroke-width="1.5">
+    <rect x="1015" y="205" width="78" height="62" rx="8"/>
+    <rect x="1120" y="205" width="78" height="62" rx="8"/>
+    <rect x="1225" y="205" width="62" height="62" rx="8"/>
+    <rect x="1015" y="310" width="78" height="62" rx="8"/>
+    <rect x="1120" y="310" width="78" height="62" rx="8"/>
+    <rect x="1225" y="310" width="62" height="62" rx="8"/>
+    <rect x="1015" y="415" width="78" height="62" rx="8"/>
+    <rect x="1120" y="415" width="78" height="62" rx="8"/>
+    <rect x="1225" y="415" width="62" height="62" rx="8"/>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="1054" y="228"><tspan x="1054">MAC(0,0)</tspan><tspan x="1054" dy="18">x*y + acc</tspan></text>
+    <text x="1159" y="228"><tspan x="1159">MAC(0,1)</tspan><tspan x="1159" dy="18">x*y + acc</tspan></text>
+    <text x="1256" y="228"><tspan x="1256">MAC(0,2)</tspan><tspan x="1256" dy="18">x*y + acc</tspan></text>
+    <text x="1054" y="333"><tspan x="1054">MAC(1,0)</tspan><tspan x="1054" dy="18">x*y + acc</tspan></text>
+    <text x="1159" y="333"><tspan x="1159">MAC(1,1)</tspan><tspan x="1159" dy="18">x*y + acc</tspan></text>
+    <text x="1256" y="333"><tspan x="1256">MAC(1,2)</tspan><tspan x="1256" dy="18">x*y + acc</tspan></text>
+    <text x="1054" y="438"><tspan x="1054">MAC(2,0)</tspan><tspan x="1054" dy="18">x*y + acc</tspan></text>
+    <text x="1159" y="438"><tspan x="1159">MAC(2,1)</tspan><tspan x="1159" dy="18">x*y + acc</tspan></text>
+    <text x="1256" y="438"><tspan x="1256">MAC(2,2)</tspan><tspan x="1256" dy="18">x*y + acc</tspan></text>
+  </g>
+  <text class="small" x="1137" y="500" text-anchor="middle">One DATA_WIDTH multiplier and ACC_WIDTH accumulator per cell</text>
+
+  <!-- Result memory and read port -->
+  <rect class="box" x="1370" y="155" width="195" height="130" fill="#fff3c4"/>
+  <text class="heading" x="1467" y="190" text-anchor="middle">C RESULT MEMORY</text>
+  <text class="body" x="1467" y="222" text-anchor="middle">7 x 7 elements</text>
+  <text class="small" x="1467" y="250" text-anchor="middle">ACC_WIDTH bits</text>
+  <rect class="box" x="1370" y="350" width="195" height="110" fill="#fff3c4"/>
+  <text class="heading" x="1467" y="383" text-anchor="middle">ASYNC READ PORT</text>
+  <text class="body" x="1467" y="413" text-anchor="middle">rd_row, rd_col</text>
+  <text class="body" x="1467" y="438" text-anchor="middle">c_data</text>
+
+  <!-- Controller -->
+  <rect class="box" x="465" y="605" width="735" height="155" fill="#ffe1df"/>
+  <text class="heading" x="832" y="640" text-anchor="middle">CONTROL FSM + TILE SCHEDULER</text>
+  <text class="body" x="495" y="676">
+    <tspan x="495" dy="0">States: IDLE / RUN / STORE</tspan>
+    <tspan x="495" dy="25">Registers: n, row_base, col_base, tick; derived valid extents: rows, cols</tspan>
+    <tspan x="495" dy="25">Enables all active MACs together; each accumulates one product per RUN tick</tspan>
+    <tspan x="495" dy="25">Schedules tile traversal and C-memory writes; outputs busy and done</tspan>
+  </text>
+
+  <!-- Data paths -->
+  <path class="data" d="M275 225 H315 V182 H342"/>
+  <path class="data" d="M315 365 H342"/>
+  <path class="data" d="M580 182 H615 V245 H642"/>
+  <path class="data" d="M580 372 H615 V325 H642"/>
+  <path class="data" d="M885 260 H957"/>
+  <path class="data" d="M885 390 H957"/>
+  <text class="small" x="898" y="251">A row feeds</text>
+  <text class="small" x="898" y="381">B column feeds</text>
+  <path class="data" d="M1310 245 H1362"/>
+  <path class="data" d="M1467 285 V342"/>
+  <text class="small" x="605" y="168">A values</text>
+  <text class="small" x="604" y="393">B values</text>
+  <text class="small" x="1314" y="230">completed tile</text>
+
+  <!-- Control paths -->
+  <path class="control" d="M275 395 H310 V685 H457"/>
+  <path class="control" d="M457 720 H320 V425 H275"/>
+  <path class="control" d="M580 605 V465 H760 V388"/>
+  <path class="control" d="M850 605 V535 H1137 V523"/>
+  <path class="control" d="M1160 605 H1335 V270 H1362"/>
+  <text x="304" y="602" class="small" fill="#c2413b">start, size, clock, reset</text>
+  <text x="310" y="742" class="small" fill="#c2413b">busy, done</text>
+  <text x="775" y="525" class="small" fill="#c2413b">tile indices, tick, enables</text>
+  <text x="1180" y="555" class="small" fill="#c2413b">STORE control</text>
+
+  <line x1="52" y1="790" x2="95" y2="790" class="data"/>
+  <text class="small" x="105" y="795">operand / result data</text>
+  <line x1="300" y1="790" x2="343" y2="790" class="control"/>
+  <text class="small" x="353" y="795">control / schedule</text>
+</svg>
