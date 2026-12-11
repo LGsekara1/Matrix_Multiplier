@@ -101,4 +101,4 @@ The distributed MAC reduced core latency by **25–50%** and used **903 fewer lo
 
 - [Systolic array guide](SYSTOLIC_ARRAY.md) and [distributed MAC guide](DISTRIBUTED_MAC.md) for RTL signal maps and worked schedules.
 - [UART guide](UART_MATRIX_MULTIPLIER.md) for wiring and protocol details.
-- [LaTeX report section](matrix_multiplier_report.tex) for experiment methodology and results.
+
